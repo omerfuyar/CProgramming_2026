@@ -10,7 +10,7 @@ Suppose that  input t[] = “Hello\tworld\nThis is a test.”
 
 #define STR_BUFFER_SIZE 256
 #define STR_ESCAPE "Hello\tworld\nThis is a test."
-#define STR_UNESCAPE "Hello\\tworld\\nThis is a test."
+#define STR_UNESCAPE "Hello\\tworld\\nThis is a \\\\test\\q."
 
 void escaped(char *buffer, int bufferSize, const char *source)
 {
@@ -31,6 +31,7 @@ void escaped(char *buffer, int bufferSize, const char *source)
         case '\n':
         case '\r':
         case '\f':
+        case '\\':
             buffer[writeIdx] = '\\';
 
             if (writeIdx + 1 >= bufferSize - 1)
@@ -53,6 +54,9 @@ void escaped(char *buffer, int bufferSize, const char *source)
                 break;
             case '\f':
                 buffer[writeIdx] = 'f';
+                break;
+            case '\\':
+                buffer[writeIdx] = '\\';
                 break;
             default:
                 break;
@@ -103,7 +107,23 @@ void unescaped(char *buffer, int bufferSize, const char *source)
             case 'f':
                 buffer[writeIdx] = '\f';
                 break;
+            case '\\':
+                buffer[writeIdx] = '\\';
+                break;
+            case '\0':
+                buffer[writeIdx] = '\\';
+                writeIdx++;
+                goto out;
             default:
+                buffer[writeIdx] = '\\';
+
+                if (writeIdx + 1 >= bufferSize - 1)
+                {
+                    goto out;
+                }
+
+                writeIdx++;
+                buffer[writeIdx] = nextChar;
                 break;
             }
         }
