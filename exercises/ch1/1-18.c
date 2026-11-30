@@ -22,7 +22,7 @@ int main()
     while ((len = mygetline(line, MAX_LINE)) > 0)
     {
         int realLength = realLen(line, len);
-        if (realLength > 0)
+        if (realLength > 0 && selectedLineCount < MAX_STR)
         {
             copy(selectedLines[selectedLineCount], line);
             selectedLines[selectedLineCount][realLength] = '\0';
@@ -33,7 +33,7 @@ int main()
     printf("\nend-stripped non-empty lines:\n");
     for (int i = 0; i < selectedLineCount; i++)
     {
-        printf("'%s'", selectedLines[i]);
+        printf("'%s'\n", selectedLines[i]);
     }
 
     return 0;
