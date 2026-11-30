@@ -18,6 +18,11 @@ int main()
 
     while ((len = mygetline(line, MAX_LINE)) > 0)
     {
+        if (line[len - 1] == '\n')
+        {
+            len--;
+        }
+
         reverse(lineReversed, line, len);
         printf("reversed : '%s'\n", lineReversed);
     }
@@ -51,4 +56,6 @@ void reverse(char *buf, const char *str, int len)
     {
         buf[len - i - 1] = str[i];
     }
+
+    buf[len] = '\0';
 }
