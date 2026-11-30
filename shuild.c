@@ -9,7 +9,9 @@
 
 void ForEachExerciseFile(const char *path, SHUFileType type, void *data)
 {
-    if (type != SHUFileType_Regular)
+    size_t pathLength = strlen(path);
+
+    if (type != SHUFileType_Regular || pathLength < 2 || strcmp(path + pathLength - 2, ".c") != 0)
     {
         return;
     }
