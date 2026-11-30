@@ -19,7 +19,16 @@ void printBinary(unsigned int number)
 
 unsigned int rightrot(unsigned int x, unsigned int n)
 {
-    return x >> n;
+    unsigned int width = sizeof(unsigned int) * 8;
+
+    n %= width;
+
+    if (n == 0)
+    {
+        return x;
+    }
+
+    return (x >> n) | (x << (width - n));
 }
 
 int main(int argc, char **argv)
