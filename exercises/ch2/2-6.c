@@ -6,8 +6,10 @@ exercise 2-6. Write a function setbits(x,p,n,y) that returns x with the n bits t
 
 unsigned int setbits(unsigned int x, unsigned int p, unsigned int n, unsigned int y)
 {
+    unsigned int start = p + 1 - n;
+    unsigned int mask = ~0U >> ((sizeof(unsigned int) * 8) - n);
 
-    return x;
+    return (x & ~(mask << start)) | ((y & mask) << start);
 }
 
 void printBinary(unsigned int number)
