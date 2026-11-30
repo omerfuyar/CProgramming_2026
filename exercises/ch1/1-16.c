@@ -16,10 +16,25 @@ int main()
     int max;                /* maximum length seen so far */
     char line[MAX_LINE];    /* current input line */
     char longest[MAX_LINE]; /* longest line saved here */
+    char rest[MAX_LINE];
+    int restLen;
 
     max = 0;
     while ((len = mygetline(line, MAX_LINE)) > 0)
     {
+        if (line[len - 1] != '\n')
+        {
+            while ((restLen = mygetline(rest, MAX_LINE)) > 0)
+            {
+                len += restLen;
+
+                if (rest[restLen - 1] == '\n')
+                {
+                    break;
+                }
+            }
+        }
+
         if (len > max)
         {
             max = len;
