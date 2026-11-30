@@ -4,15 +4,16 @@ Exercise 1-23. Write a program to remove all comments from a C program. Don't fo
 
 #include <stdio.h>
 
-#define BUFFER_LEN (4 * 1024)
-#define ReturnIfIncrementOverflow(variable, limit) \
-    do                                             \
-    {                                              \
-        (variable)++;                              \
-        if ((variable) > (limit))                  \
-        {                                          \
-            return -1;                             \
-        }                                          \
+#define BUFFER_LEN (64 * 1024)
+#define WriteOrFail(buffer, head, limit, value) \
+    do                                          \
+    {                                           \
+        if ((head) >= (limit))                  \
+        {                                       \
+            return -1;                          \
+        }                                       \
+        (buffer)[(head)] = (value);             \
+        (head)++;                               \
     } while (0)
 
 int preprocess(const char *input, int inputLen, char *buffer, int bufferLen);
@@ -25,9 +26,9 @@ int main(int argc, char **argv)
     int inLen = (int)fread(inBuffer, sizeof(char), BUFFER_LEN, stdin);
     int outLen = preprocess(inBuffer, inLen, outBuffer, BUFFER_LEN);
 
-    if (outLen <= 0)
+    if (outLen < 0)
     {
-        printf("an error occurred processing code, input may be too large\n");
+        printf("an error occurred processing code, input may be too large or have an unterminated comment\n");
         return 1;
     }
 
@@ -43,47 +44,60 @@ int preprocess(const char *input, int inputLen, char *buffer, int bufferLen)
 
     while (readHead < inputLen)
     {
-        if (input[readHead] == '/')
+        char current = input[readHead];
+        char next = readHead + 1 < inputLen ? input[readHead + 1] : '\0';
+
+        if (current == '/' && next == '/')
         {
-            ReturnIfIncrementOverflow(readHead, inputLen);
-
-            if (input[readHead] == '/')
+            while (readHead < inputLen && input[readHead] != '\n')
             {
-                do
-                {
-                    ReturnIfIncrementOverflow(readHead, inputLen);
-                } while (input[readHead] != '\n');
-            }
-            else if (input[readHead] == '*')
-            {
-                do
-                {
-                    do
-                    {
-                        ReturnIfIncrementOverflow(readHead, inputLen);
-                    } while (input[readHead] != '*');
-
-                    ReturnIfIncrementOverflow(readHead, inputLen);
-                } while (input[readHead] != '/');
-
-                ReturnIfIncrementOverflow(readHead, inputLen);
+                readHead++;
             }
         }
-        else if (input[readHead] == '"')
+        else if (current == '/' && next == '*')
         {
-            do
-            {
-                ReturnIfIncrementOverflow(readHead, inputLen);
-            } while (input[readHead] != '"');
+            readHead += 2;
 
-            ReturnIfIncrementOverflow(readHead, inputLen);
+            while (readHead + 1 < inputLen && !(input[readHead] == '*' && input[readHead + 1] == '/'))
+            {
+                readHead++;
+            }
+
+            if (readHead + 1 >= inputLen)
+            {
+                return -1;
+            }
+
+            readHead += 2;
+            WriteOrFail(buffer, writeHead, bufferLen, ' ');
+        }
+        else if (current == '"' || current == '\'')
+        {
+            WriteOrFail(buffer, writeHead, bufferLen, current);
+            readHead++;
+
+            while (readHead < inputLen && input[readHead] != current && input[readHead] != '\n')
+            {
+                if (input[readHead] == '\\' && readHead + 1 < inputLen)
+                {
+                    WriteOrFail(buffer, writeHead, bufferLen, input[readHead]);
+                    readHead++;
+                }
+
+                WriteOrFail(buffer, writeHead, bufferLen, input[readHead]);
+                readHead++;
+            }
+
+            if (readHead < inputLen && input[readHead] == current)
+            {
+                WriteOrFail(buffer, writeHead, bufferLen, current);
+                readHead++;
+            }
         }
         else
         {
-            buffer[writeHead] = input[readHead];
-
-            ReturnIfIncrementOverflow(writeHead, bufferLen);
-            ReturnIfIncrementOverflow(readHead, inputLen);
+            WriteOrFail(buffer, writeHead, bufferLen, current);
+            readHead++;
         }
     }
 
