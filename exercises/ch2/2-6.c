@@ -6,6 +6,11 @@ exercise 2-6. Write a function setbits(x,p,n,y) that returns x with the n bits t
 
 unsigned int setbits(unsigned int x, unsigned int p, unsigned int n, unsigned int y)
 {
+    if (n == 0 || n > p + 1 || p >= sizeof(unsigned int) * 8)
+    {
+        return x;
+    }
+
     unsigned int start = p + 1 - n;
     unsigned int mask = ~0U >> ((sizeof(unsigned int) * 8) - n);
 
@@ -27,17 +32,15 @@ void printBinary(unsigned int number)
 
 int main(int argc, char **argv)
 {
-    unsigned int x = 0;
-    unsigned int p = 0;
-    unsigned int n = 0;
-    unsigned int y = 0;
+    unsigned int x = 0xFFFF0000;
+    unsigned int p = 19;
+    unsigned int n = 8;
+    unsigned int y = 0x000000AB;
 
+    printf("\np:\t%u", p);
+    printf("\nn:\t%u", n);
     printf("\nx:\t");
     printBinary(x);
-    printf("\np:\t");
-    printBinary(p);
-    printf("\nn:\t");
-    printBinary(n);
     printf("\ny:\t");
     printBinary(y);
     printf("\nsetbit:\t");
