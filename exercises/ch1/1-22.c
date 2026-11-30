@@ -8,6 +8,7 @@ Exercise 1-22. Write a program to "fold" long input lines into two or more short
 #define COLUMN_LEN 8
 
 int mygetline(char line[], int maxline);
+int isBlank(char c);
 int takeBreakXd(const char *str, int len);
 
 /* print the longest input line */
@@ -16,16 +17,21 @@ int main()
     int len;             /* current line length */
     char line[MAX_LINE]; /* current input line */
 
-    while ((len = mygetline(line, MAX_LINE)) > 0)
+    while ((len = mygetline(line, MAX_LINE)) >= 0)
     {
         int readHead = 0;
-        int breakLen = takeBreakXd(line, len);
-        while (breakLen > 0)
+
+        do
         {
+            int breakLen = takeBreakXd(line + readHead, len - readHead);
             printf("'%.*s'\n", breakLen, line + readHead);
             readHead += breakLen;
-            breakLen = takeBreakXd(line + readHead, len - readHead);
-        }
+
+            while (readHead < len && isBlank(line[readHead]))
+            {
+                readHead++;
+            }
+        } while (readHead < len);
     }
 
     return 0;
@@ -48,24 +54,32 @@ int mygetline(char line[], int maxline)
     }
 
     line[i] = '\0';
+
+    if (c == EOF && i == 0)
+        return -1;
+
     return i;
+}
+
+int isBlank(char c)
+{
+    return c == ' ' || c == '\t';
 }
 
 int takeBreakXd(const char *str, int len)
 {
-    for (int i = ((COLUMN_LEN - 1) > len - 1 ? len - 1 : (COLUMN_LEN - 1)); i >= 0; i--)
+    if (len <= COLUMN_LEN)
     {
-        switch (str[i])
-        {
-        case ' ':
-        case '\n':
-        case '\t':
-            break;
+        return len;
+    }
 
-        default:
-            return i + 1;
+    for (int i = COLUMN_LEN; i > 0; i--)
+    {
+        if (isBlank(str[i]) && !isBlank(str[i - 1]))
+        {
+            return i;
         }
     }
 
-    return 0;
+    return COLUMN_LEN;
 }
