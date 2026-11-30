@@ -26,6 +26,7 @@ void ForEachExerciseFile(const char *path, SHUFileType type, void *data)
                outputDir)
     {
         SHU_ModuleAddSourceFiles(sourceName);
+        SHU_ModuleLinkLibraries("m");
     }
 
     free(rootDir);
