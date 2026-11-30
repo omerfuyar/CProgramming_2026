@@ -25,7 +25,7 @@ int main(int argc, char **argv)
         }
     }
 
-    printf("Character histogram, range 0-%d:\n", CHAR_COUNT);
+    printf("Character histogram, range A-Z:\n");
     for (int i = 0; i < CHAR_COUNT; i++)
     {
         printf("[%c] %d |", 'A' + i, wls[i]);
