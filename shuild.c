@@ -4,6 +4,7 @@
 
 #define CHAPTER_COUNT 7
 #define SOURCE_DIR "exercises/"
+#define APPS_DIR "apps/"
 #define OUTPUT_DIR "build/"
 
 void ForEachExerciseFile(const char *path, SHUFileType type, void *data)
@@ -39,5 +40,6 @@ int main(int argc, char **argv)
     SHU_CompilerConfigureTry(NULL);
 
     SHU_UtilListDirectory(SOURCE_DIR, true, ForEachExerciseFile, NULL);
+    SHU_UtilListDirectory(APPS_DIR, true, ForEachExerciseFile, NULL);
     return 0;
 }
