@@ -16,23 +16,23 @@ int main(int argc, char **argv)
         {
         case ' ':
         case '\t':
-            ws = 0;
-            break;
         case '\n':
-            putchar('\n');
-            putchar('\n');
-            break;
-        default:
             if (ws == 1)
             {
-                putchar(c);
-                break;
+                putchar('\n');
             }
+            ws = 0;
+            break;
+        default:
             ws = 1;
-            putchar('\n');
             putchar(c);
             break;
         }
+    }
+
+    if (ws == 1)
+    {
+        putchar('\n');
     }
 
     return 0;
