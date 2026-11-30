@@ -22,7 +22,7 @@ int main(int argc, char* argv[])
 		{
 			if ((fp = fopen(*++argv, "r")) == NULL)
 			{
-				fprintf(stderr, "%s: can't open %s\n", prog, *argv); exit(1);
+				fprintf(stderr, "%s: can't open %s\n", prog, *argv);
 				exit(1);
 			}
 			else
@@ -33,11 +33,13 @@ int main(int argc, char* argv[])
 		
 			if (ferror(stdout))
 			{
-				fprintf(stderr, "%s: error writing stdoutWn", prog);
+				fprintf(stderr, "%s: error writing stdout\n", prog);
 				exit(2);
 			}
 		}
 	}
+
+	return 0;
 }
 
 void filecopy(FILE *ifp, FILE * ofp)
