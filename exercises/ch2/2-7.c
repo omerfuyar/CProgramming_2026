@@ -19,7 +19,12 @@ void printBinary(unsigned int number)
 
 unsigned int invert(unsigned int x, unsigned int p, unsigned int n)
 {
-    unsigned int mask = (((0xFFFFFFFF << p) >> ((sizeof(unsigned int) * 8) - n)) << ((sizeof(unsigned int) * 8) - p - n));
+    if (n == 0 || n > p + 1 || p >= sizeof(unsigned int) * 8)
+    {
+        return x;
+    }
+
+    unsigned int mask = (~0U >> ((sizeof(unsigned int) * 8) - n)) << (p + 1 - n);
 
     printf("\nmask:\t");
     printBinary(mask);
@@ -33,7 +38,7 @@ unsigned int invert(unsigned int x, unsigned int p, unsigned int n)
 int main(int argc, char **argv)
 {
     unsigned int x = 0x0F0F0F0F;
-    unsigned int p = 5;
+    unsigned int p = 13;
     unsigned int n = 10;
 
     printf("\np:\t%d", p);
