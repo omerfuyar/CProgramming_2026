@@ -8,7 +8,7 @@ Exercise 1-20. Write a program detab that replaces tabs in the input with the pr
 #define TAB_COLUMN 4
 
 int mygetline(char line[], int maxline);
-void detab(char *buf, const char *str, int len);
+void detab(char *buf, int bufLen, const char *str, int len);
 
 /* print the longest input line */
 int main()
@@ -17,9 +17,9 @@ int main()
     char line[MAX_LINE];      /* current input line */
     char lineDetab[MAX_LINE]; /* current input line */
 
-    while ((len = mygetline(line, MAX_LINE)) > 0)
+    while ((len = mygetline(line, MAX_LINE)) >= 0)
     {
-        detab(lineDetab, line, len);
+        detab(lineDetab, MAX_LINE, line, len);
         printf("detab : '%s'\n", lineDetab);
     }
 
@@ -43,19 +43,25 @@ int mygetline(char line[], int maxline)
     }
 
     line[i] = '\0';
+
+    if (c == EOF && i == 0)
+        return -1;
+
     return i;
 }
 
-void detab(char *buf, const char *str, int len)
+void detab(char *buf, int bufLen, const char *str, int len)
 {
     int readHead = 0;
     int writeHead = 0;
 
-    while (writeHead < len)
+    while (readHead < len && writeHead < bufLen - 1)
     {
         if (str[readHead] == '\t')
         {
-            for (int i = 0; i < writeHead % TAB_COLUMN; i++)
+            int spaces = TAB_COLUMN - (writeHead % TAB_COLUMN);
+
+            for (int i = 0; i < spaces && writeHead < bufLen - 1; i++)
             {
                 buf[writeHead] = ' ';
                 writeHead++;
@@ -69,4 +75,6 @@ void detab(char *buf, const char *str, int len)
             writeHead++;
         }
     }
+
+    buf[writeHead] = '\0';
 }
