@@ -21,7 +21,12 @@ int main()
 
     while ((len = mygetline(line, MAX_LINE)) > 0)
     {
-        if (len > LEN_THRESHOLD)
+        if (line[len - 1] == '\n')
+        {
+            len--;
+        }
+
+        if (len > LEN_THRESHOLD && selectedLineCount < MAX_STR)
         {
             copy(selectedLines[selectedLineCount], line);
             selectedLineCount++;
