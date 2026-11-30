@@ -20,7 +20,7 @@ int main(int argc, char **argv)
         case ' ':
         case '\n':
         case '\t':
-            if (wl > 0 && wl < CHAR_COUNT)
+            if (wl > 0 && wl <= CHAR_COUNT)
             {
                 wls[wl - 1]++;
             }
@@ -32,7 +32,12 @@ int main(int argc, char **argv)
         }
     }
 
-    printf("Word length histogram, range 0-%d:\n", CHAR_COUNT);
+    if (wl > 0 && wl <= CHAR_COUNT)
+    {
+        wls[wl - 1]++;
+    }
+
+    printf("Word length histogram, range 1-%d:\n", CHAR_COUNT);
     for (int i = 0; i < CHAR_COUNT; i++)
     {
         printf("[%d]\t", i + 1);
