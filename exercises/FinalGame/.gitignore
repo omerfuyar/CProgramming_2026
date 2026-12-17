@@ -1,0 +1,7 @@
+# Visual Studio build output / local state (also excluded from the submission zip)
+.vs/
+Debug/
+Release/
+x64/
+*.vcxproj.user
+snake_highscore.txt

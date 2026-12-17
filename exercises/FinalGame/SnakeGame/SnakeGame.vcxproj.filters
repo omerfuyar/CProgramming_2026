@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Game">
+      <UniqueIdentifier>{ecbe306d-5f90-4685-9487-261fe57c5ac4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Framework">
+      <UniqueIdentifier>{c5b67022-0f69-4bde-ace9-775f3500e089}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="ConsoleApplication_ConsoleGame.cpp">
+      <Filter>Game</Filter>
+    </ClCompile>
+    <ClCompile Include="KInput.cpp">
+      <Filter>Framework</Filter>
+    </ClCompile>
+    <ClCompile Include="KMatrix2.cpp">
+      <Filter>Framework</Filter>
+    </ClCompile>
+    <ClCompile Include="KVector2.cpp">
+      <Filter>Framework</Filter>
+    </ClCompile>
+    <ClCompile Include="MyUtil.cpp">
+      <Filter>Framework</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="KInput.h">
+      <Filter>Framework</Filter>
+    </ClInclude>
+    <ClInclude Include="KMatrix2.h">
+      <Filter>Framework</Filter>
+    </ClInclude>
+    <ClInclude Include="KVector2.h">
+      <Filter>Framework</Filter>
+    </ClInclude>
+    <ClInclude Include="MyUtil.h">
+      <Filter>Framework</Filter>
+    </ClInclude>
+  </ItemGroup>
+</Project>
